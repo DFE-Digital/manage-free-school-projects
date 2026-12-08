@@ -103,8 +103,8 @@ async function waitUntilAppResponds(options: WaitForAppOptions, attempt = 1): Pr
 }
 
 export default defineConfig({
-    allowCypressEnv: false,
     defaultCommandTimeout: 45000,
+    responseTimeout: 45000,
     pageLoadTimeout: 45000,
     watchForFileChanges: false,
     chromeWebSecurity: false,
@@ -149,13 +149,20 @@ export default defineConfig({
                     return waitUntilAppResponds(options);
                 },
             });
-            require('@cypress/grep/plugin').plugin(config);
             config.baseUrl = config.env.url;
+            // CYPRESS_* variables only populate `env`, but @cypress/grep reads `expose`.
+            const grepKeys = ['grep', 'grepTags', 'grepBurn', 'grepUntagged', 'grepFilterSpecs', 'grepOmitFiltered'];
+            const grepExpose = Object.fromEntries(
+                grepKeys.filter((key) => config.env[key] !== undefined).map((key) => [key, config.env[key]])
+            );
             config.expose = {
+                ...config.expose,
+                ...grepExpose,
                 url: config.env.url,
                 api: config.env.api,
                 username: config.env.username,
             };
+            require('@cypress/grep/plugin').plugin(config);
 
             return config;
         },

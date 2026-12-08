@@ -30,7 +30,6 @@ declare global {
             getById(id: string): Chainable<Element>;
             getByClass(className: string): Chainable<Element>;
             getByName(name: string): Chainable<Element>;
-            getByRole(role: string): Chainable<Element>;
             getByLabelFor(labelFor: string): Chainable<Element>;
             getByRadioOption(radioText: string): Chainable<Element>;
             login(params?: AuthenticationInterceptorParams): Chainable<Element>;
