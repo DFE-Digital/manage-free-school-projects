@@ -5,7 +5,7 @@
     "main": "index.js",
     "scripts": {
         "cy:open": "cypress open --browser edge",
-        "cy:run": "npm run clean:reports && cypress run --browser edge",
+        "cy:run": "cypress run --browser edge",
         "cy:smoke": "npm run clean:reports && cypress run --browser edge --spec cypress/e2e/smoke/*",
         "cy:zap": "npm run clean:reports && cypress run --browser electron",
         "cy:notify": "cypress-slack-reporter",
@@ -35,7 +35,7 @@
         "@typescript-eslint/eslint-plugin": "8.57.1",
         "axe-core": "4.11.1",
         "csv-stringify": "6.7.0",
-        "cypress": "15.12.0",
+        "cypress": "16.3.0",
         "cypress-axe": "1.7.0",
         "cypress-localstorage-commands": "2.3.0",
         "cypress-multi-reporters": "2.0.5",
@@ -57,5 +57,10 @@
     },
     "dependencies": {
         "luxon": "3.7.2"
+    },
+    "overrides": {
+        "cypress-axe": {
+            "cypress": "$cypress"
+        }
     }
 }
